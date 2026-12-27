@@ -18,7 +18,7 @@ Assistente que responde dúvidas de colaboradores sobre a política (fictícia) 
 ### 2. Obter o código
 
 ```bash
-git clone <url-do-seu-repositorio> rag-viagens
+git clone [https://github.com/dudamark/desafio-assistente-corporativo.git] desafio-assistente-corporativo
 cd rag-viagens
 ```
 
