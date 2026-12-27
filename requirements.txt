@@ -1,0 +1,7 @@
+langgraph>=1.0,<2
+langchain-core>=1.0,<2
+langchain-cohere>=0.5
+cohere>=5.15
+chromadb>=1.0
+python-dotenv>=1.0
+pytest>=8

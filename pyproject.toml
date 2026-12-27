@@ -1,0 +1,12 @@
+[project]
+name = "rag-viagens"
+version = "1.0.0"
+description = "Assistente RAG de políticas de viagens corporativas com LangGraph, ChromaDB e Cohere"
+requires-python = ">=3.11,<3.14"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

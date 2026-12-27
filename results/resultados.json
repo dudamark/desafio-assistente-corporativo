@@ -1,0 +1,747 @@
+[
+  {
+    "id": 1,
+    "tipo": "Pergunta direta",
+    "pergunta": "Qual é o limite diário de reembolso para despesas com alimentação?",
+    "chunks_esperados": [
+      "006"
+    ],
+    "resposta_esperada": "O limite de reembolso para despesas com alimentação é de R$ 120,00 por dia de viagem. Esse valor contempla café da manhã, almoço e jantar. Despesas com bebidas alcoólicas não são reembolsáveis.",
+    "recuperados": [
+      {
+        "id": "006",
+        "titulo": "Alimentacao",
+        "cosseno": 0.7949
+      },
+      {
+        "id": "005",
+        "titulo": "Hospedagem",
+        "cosseno": 0.6879
+      },
+      {
+        "id": "011",
+        "titulo": "Analise e pagamento dos reembolsos",
+        "cosseno": 0.6187
+      },
+      {
+        "id": "009",
+        "titulo": "Comprovacao das despesas",
+        "cosseno": 0.6003
+      },
+      {
+        "id": "008",
+        "titulo": "Despesas nao reembolsaveis",
+        "cosseno": 0.5999
+      },
+      {
+        "id": "007",
+        "titulo": "Transporte terrestre",
+        "cosseno": 0.5836
+      }
+    ],
+    "reranqueados": [
+      {
+        "id": "006",
+        "rerank": 0.8861
+      },
+      {
+        "id": "005",
+        "rerank": 0.6515
+      },
+      {
+        "id": "011",
+        "rerank": 0.1807
+      },
+      {
+        "id": "008",
+        "rerank": 0.1427
+      }
+    ],
+    "relevantes": [
+      "006"
+    ],
+    "citados": [
+      "006"
+    ],
+    "answerable": true,
+    "resposta": "O limite diário de reembolso para despesas com alimentação é de R$ 120,00, incluindo café da manhã, almoço e jantar. Despesas com bebidas alcoólicas não são reembolsáveis. [006]",
+    "verificacao": {
+      "grounded": true,
+      "unsupported_claims": []
+    },
+    "fluxo": [
+      "retrieve: ['006', '005', '011', '009', '008', '007']",
+      "rerank: ['006', '005', '011', '008']",
+      "grade_documents: ['006']",
+      "generate: answerable=True cited=['006']",
+      "verify: grounded=True"
+    ],
+    "recall_busca": 1.0,
+    "recall_rerank": 1.0,
+    "esperados_citados": true,
+    "aprovado": true,
+    "segundos": 5.3
+  },
+  {
+    "id": 2,
+    "tipo": "Combinação de informações",
+    "pergunta": "Se eu retornar de uma viagem na segunda-feira, até quando preciso apresentar a prestação de contas?",
+    "chunks_esperados": [
+      "010"
+    ],
+    "resposta_esperada": "A prestação de contas deverá ser apresentada em até 5 dias úteis após o retorno da viagem. Portanto, considerando o retorno na segunda-feira e desconsiderando feriados, o prazo termina na segunda-feira seguinte.",
+    "recuperados": [
+      {
+        "id": "010",
+        "titulo": "Prazo para prestacao de contas",
+        "cosseno": 0.7564
+      },
+      {
+        "id": "013",
+        "titulo": "Devolucao de valores nao utilizados",
+        "cosseno": 0.6187
+      },
+      {
+        "id": "011",
+        "titulo": "Analise e pagamento dos reembolsos",
+        "cosseno": 0.6079
+      },
+      {
+        "id": "014",
+        "titulo": "Viagens emergenciais",
+        "cosseno": 0.6055
+      },
+      {
+        "id": "002",
+        "titulo": "Solicitacao de viagens",
+        "cosseno": 0.5892
+      },
+      {
+        "id": "005",
+        "titulo": "Hospedagem",
+        "cosseno": 0.5431
+      }
+    ],
+    "reranqueados": [
+      {
+        "id": "010",
+        "rerank": 0.8332
+      },
+      {
+        "id": "014",
+        "rerank": 0.4422
+      },
+      {
+        "id": "013",
+        "rerank": 0.2406
+      },
+      {
+        "id": "011",
+        "rerank": 0.1997
+      }
+    ],
+    "relevantes": [
+      "010"
+    ],
+    "citados": [
+      "010"
+    ],
+    "answerable": true,
+    "resposta": "Se você retornar de uma viagem na segunda-feira, deverá apresentar a prestação de contas até a próxima segunda-feira, considerando 5 dias úteis [010].",
+    "verificacao": {
+      "grounded": true,
+      "unsupported_claims": []
+    },
+    "fluxo": [
+      "retrieve: ['010', '013', '011', '014', '002', '005']",
+      "rerank: ['010', '014', '013', '011']",
+      "grade_documents: ['010']",
+      "generate: answerable=True cited=['010']",
+      "verify: grounded=True"
+    ],
+    "recall_busca": 1.0,
+    "recall_rerank": 1.0,
+    "esperados_citados": true,
+    "aprovado": true,
+    "segundos": 4.6
+  },
+  {
+    "id": 3,
+    "tipo": "Múltiplos chunks",
+    "pergunta": "Quais são os limites financeiros para hospedagem e alimentação durante uma viagem corporativa?",
+    "chunks_esperados": [
+      "005",
+      "006"
+    ],
+    "resposta_esperada": "Hospedagem: R$ 350,00 por diária, incluindo taxas obrigatórias. Alimentação: R$ 120,00 por dia de viagem, contemplando café da manhã, almoço e jantar. Despesas de hospedagem acima do limite deverão ser previamente autorizadas pela diretoria responsável. Bebidas alcoólicas não são reembolsáveis.",
+    "recuperados": [
+      {
+        "id": "005",
+        "titulo": "Hospedagem",
+        "cosseno": 0.7188
+      },
+      {
+        "id": "006",
+        "titulo": "Alimentacao",
+        "cosseno": 0.6918
+      },
+      {
+        "id": "007",
+        "titulo": "Transporte terrestre",
+        "cosseno": 0.6191
+      },
+      {
+        "id": "002",
+        "titulo": "Solicitacao de viagens",
+        "cosseno": 0.6182
+      },
+      {
+        "id": "001",
+        "titulo": "Objetivo e abrangencia",
+        "cosseno": 0.6179
+      },
+      {
+        "id": "012",
+        "titulo": "Adiantamento de despesas",
+        "cosseno": 0.6145
+      }
+    ],
+    "reranqueados": [
+      {
+        "id": "005",
+        "rerank": 0.6755
+      },
+      {
+        "id": "006",
+        "rerank": 0.5747
+      },
+      {
+        "id": "001",
+        "rerank": 0.3503
+      },
+      {
+        "id": "012",
+        "rerank": 0.3274
+      }
+    ],
+    "relevantes": [
+      "005",
+      "006"
+    ],
+    "citados": [
+      "005",
+      "006"
+    ],
+    "answerable": true,
+    "resposta": "O limite de reembolso para hospedagem é de R$ 350,00 por diária, incluindo taxas obrigatórias. Despesas acima desse valor precisam de autorização prévia da diretoria [005]. Para alimentação, o limite é de R$ 120,00 por dia de viagem, incluindo café da manhã, almoço e jantar, sem reembolso para bebidas alcoólicas [006].",
+    "verificacao": {
+      "grounded": true,
+      "unsupported_claims": []
+    },
+    "fluxo": [
+      "retrieve: ['005', '006', '007', '002', '001', '012']",
+      "rerank: ['005', '006', '001', '012']",
+      "grade_documents: ['005', '006']",
+      "generate: answerable=True cited=['005', '006']",
+      "verify: grounded=True"
+    ],
+    "recall_busca": 1.0,
+    "recall_rerank": 1.0,
+    "esperados_citados": true,
+    "aprovado": true,
+    "segundos": 5.7
+  },
+  {
+    "id": 4,
+    "tipo": "Interpretação de regras",
+    "pergunta": "Posso comprar uma passagem aérea em classe executiva se o voo for muito longo?",
+    "chunks_esperados": [
+      "004"
+    ],
+    "resposta_esperada": "A política determina que as passagens sejam adquiridas preferencialmente na classe econômica. A aquisição de passagens em classe executiva não é permitida, salvo autorização excepcional e formal da diretoria. Portanto, a duração do voo, isoladamente, não representa uma autorização para a compra.",
+    "recuperados": [
+      {
+        "id": "004",
+        "titulo": "Passagens aereas",
+        "cosseno": 0.6676
+      },
+      {
+        "id": "014",
+        "titulo": "Viagens emergenciais",
+        "cosseno": 0.5236
+      },
+      {
+        "id": "002",
+        "titulo": "Solicitacao de viagens",
+        "cosseno": 0.5019
+      },
+      {
+        "id": "003",
+        "titulo": "Aprovacao de viagens",
+        "cosseno": 0.4871
+      },
+      {
+        "id": "006",
+        "titulo": "Alimentacao",
+        "cosseno": 0.4649
+      },
+      {
+        "id": "012",
+        "titulo": "Adiantamento de despesas",
+        "cosseno": 0.428
+      }
+    ],
+    "reranqueados": [
+      {
+        "id": "004",
+        "rerank": 0.7533
+      },
+      {
+        "id": "002",
+        "rerank": 0.0948
+      },
+      {
+        "id": "003",
+        "rerank": 0.0592
+      },
+      {
+        "id": "006",
+        "rerank": 0.0476
+      }
+    ],
+    "relevantes": [
+      "004"
+    ],
+    "citados": [
+      "004"
+    ],
+    "answerable": true,
+    "resposta": "A compra de passagens em classe executiva não é permitida, exceto com autorização excepcional e formal da diretoria. [004] Portanto, mesmo para voos longos, é necessário solicitar essa autorização antes de adquirir a passagem.",
+    "verificacao": {
+      "grounded": true,
+      "unsupported_claims": []
+    },
+    "fluxo": [
+      "retrieve: ['004', '014', '002', '003', '006', '012']",
+      "rerank: ['004', '002', '003', '006']",
+      "grade_documents: ['004']",
+      "generate: answerable=True cited=['004']",
+      "verify: grounded=True"
+    ],
+    "recall_busca": 1.0,
+    "recall_rerank": 1.0,
+    "esperados_citados": true,
+    "aprovado": true,
+    "segundos": 7.3
+  },
+  {
+    "id": 5,
+    "tipo": "Combinação de informações e cálculo",
+    "pergunta": "Vou realizar uma viagem com despesas estimadas em R$ 4.000,00. Qual é o valor máximo que posso solicitar como adiantamento?",
+    "chunks_esperados": [
+      "012"
+    ],
+    "resposta_esperada": "O adiantamento não poderá ultrapassar 70% da estimativa total das despesas autorizadas. R$ 4.000,00 × 70% = R$ 2.800,00, sujeito à aprovação do gestor imediato.",
+    "recuperados": [
+      {
+        "id": "012",
+        "titulo": "Adiantamento de despesas",
+        "cosseno": 0.7701
+      },
+      {
+        "id": "003",
+        "titulo": "Aprovacao de viagens",
+        "cosseno": 0.6461
+      },
+      {
+        "id": "002",
+        "titulo": "Solicitacao de viagens",
+        "cosseno": 0.6308
+      },
+      {
+        "id": "006",
+        "titulo": "Alimentacao",
+        "cosseno": 0.6186
+      },
+      {
+        "id": "014",
+        "titulo": "Viagens emergenciais",
+        "cosseno": 0.6002
+      },
+      {
+        "id": "005",
+        "titulo": "Hospedagem",
+        "cosseno": 0.5916
+      }
+    ],
+    "reranqueados": [
+      {
+        "id": "012",
+        "rerank": 0.7914
+      },
+      {
+        "id": "003",
+        "rerank": 0.5049
+      },
+      {
+        "id": "002",
+        "rerank": 0.3395
+      },
+      {
+        "id": "006",
+        "rerank": 0.2501
+      }
+    ],
+    "relevantes": [
+      "012"
+    ],
+    "citados": [
+      "012"
+    ],
+    "answerable": true,
+    "resposta": "O valor máximo de adiantamento que você pode solicitar é de R$ 2.800,00, pois, de acordo com a política, o adiantamento não pode ultrapassar 70% da estimativa total das despesas autorizadas [012].",
+    "verificacao": {
+      "grounded": true,
+      "unsupported_claims": []
+    },
+    "fluxo": [
+      "retrieve: ['012', '003', '002', '006', '014', '005']",
+      "rerank: ['012', '003', '002', '006']",
+      "grade_documents: ['012']",
+      "generate: answerable=True cited=['012']",
+      "verify: grounded=True"
+    ],
+    "recall_busca": 1.0,
+    "recall_rerank": 1.0,
+    "esperados_citados": true,
+    "aprovado": true,
+    "segundos": 5.0
+  },
+  {
+    "id": 6,
+    "tipo": "Informações relacionadas",
+    "pergunta": "Se eu receber um adiantamento de R$ 3.000,00 e gastar apenas R$ 2.400,00, o que devo fazer?",
+    "chunks_esperados": [
+      "013"
+    ],
+    "resposta_esperada": "Você deverá devolver à empresa a diferença de R$ 600,00, em até 5 dias úteis após o retorno da viagem, por transferência para a conta indicada pelo setor financeiro.",
+    "recuperados": [
+      {
+        "id": "012",
+        "titulo": "Adiantamento de despesas",
+        "cosseno": 0.6425
+      },
+      {
+        "id": "006",
+        "titulo": "Alimentacao",
+        "cosseno": 0.5614
+      },
+      {
+        "id": "013",
+        "titulo": "Devolucao de valores nao utilizados",
+        "cosseno": 0.5516
+      },
+      {
+        "id": "005",
+        "titulo": "Hospedagem",
+        "cosseno": 0.5405
+      },
+      {
+        "id": "003",
+        "titulo": "Aprovacao de viagens",
+        "cosseno": 0.5396
+      },
+      {
+        "id": "008",
+        "titulo": "Despesas nao reembolsaveis",
+        "cosseno": 0.5359
+      }
+    ],
+    "reranqueados": [
+      {
+        "id": "013",
+        "rerank": 0.4057
+      },
+      {
+        "id": "008",
+        "rerank": 0.223
+      },
+      {
+        "id": "012",
+        "rerank": 0.1673
+      },
+      {
+        "id": "003",
+        "rerank": 0.0799
+      }
+    ],
+    "relevantes": [
+      "013"
+    ],
+    "citados": [
+      "013"
+    ],
+    "answerable": true,
+    "resposta": "Você deve devolver a diferença de R$ 600,00 à empresa no prazo de 5 dias úteis após o retorno da viagem, por meio de transferência para a conta indicada pelo setor financeiro [013].",
+    "verificacao": {
+      "grounded": true,
+      "unsupported_claims": []
+    },
+    "fluxo": [
+      "retrieve: ['012', '006', '013', '005', '003', '008']",
+      "rerank: ['013', '008', '012', '003']",
+      "grade_documents: ['013']",
+      "generate: answerable=True cited=['013']",
+      "verify: grounded=True"
+    ],
+    "recall_busca": 1.0,
+    "recall_rerank": 1.0,
+    "esperados_citados": true,
+    "aprovado": true,
+    "segundos": 5.2
+  },
+  {
+    "id": 7,
+    "tipo": "Resposta fora da base",
+    "pergunta": "A empresa permite que o colaborador leve um acompanhante durante a viagem corporativa?",
+    "chunks_esperados": [],
+    "resposta_esperada": "A documentação disponibilizada não contém informações sobre a possibilidade de levar acompanhantes. Não é possível confirmar se essa prática é permitida.",
+    "recuperados": [
+      {
+        "id": "001",
+        "titulo": "Objetivo e abrangencia",
+        "cosseno": 0.7124
+      },
+      {
+        "id": "007",
+        "titulo": "Transporte terrestre",
+        "cosseno": 0.6008
+      },
+      {
+        "id": "003",
+        "titulo": "Aprovacao de viagens",
+        "cosseno": 0.594
+      },
+      {
+        "id": "002",
+        "titulo": "Solicitacao de viagens",
+        "cosseno": 0.5867
+      },
+      {
+        "id": "012",
+        "titulo": "Adiantamento de despesas",
+        "cosseno": 0.5507
+      },
+      {
+        "id": "005",
+        "titulo": "Hospedagem",
+        "cosseno": 0.5151
+      }
+    ],
+    "reranqueados": [
+      {
+        "id": "007",
+        "rerank": 0.8286
+      },
+      {
+        "id": "001",
+        "rerank": 0.6576
+      },
+      {
+        "id": "012",
+        "rerank": 0.2927
+      },
+      {
+        "id": "003",
+        "rerank": 0.2444
+      }
+    ],
+    "relevantes": [],
+    "citados": [],
+    "answerable": false,
+    "resposta": "Não encontrei na documentação disponibilizada (política de viagens corporativas e reembolsos) informações suficientes para responder a essa pergunta. Por isso, não é possível confirmar essa informação. Recomendo consultar a área responsável.",
+    "verificacao": null,
+    "fluxo": [
+      "retrieve: ['007', '001', '003', '002', '012', '015']",
+      "rerank: ['007', '001', '012', '003']",
+      "grade_documents: []",
+      "rewrite_query: A política de viagens corporativas permite a inclusão de acompanhantes nas viagens a trabalho?",
+      "retrieve: ['001', '007', '003', '002', '012', '005']",
+      "rerank: ['007', '001', '012', '003']",
+      "grade_documents: []",
+      "no_answer"
+    ],
+    "recall_busca": null,
+    "recall_rerank": null,
+    "esperados_citados": null,
+    "aprovado": true,
+    "segundos": 4.6
+  },
+  {
+    "id": 8,
+    "tipo": "Identificar exceção",
+    "pergunta": "Preciso viajar amanhã para atender uma emergência. Posso solicitar a viagem sem cumprir os 7 dias de antecedência?",
+    "chunks_esperados": [
+      "014"
+    ],
+    "resposta_esperada": "Sim. Em situações excepcionais que exijam deslocamento imediato, a antecedência mínima de 7 dias poderá ser dispensada, mas a viagem deverá ser justificada formalmente e aprovada pelo gestor imediato. As demais regras de prestação de contas continuam aplicáveis.",
+    "recuperados": [
+      {
+        "id": "014",
+        "titulo": "Viagens emergenciais",
+        "cosseno": 0.7463
+      },
+      {
+        "id": "002",
+        "titulo": "Solicitacao de viagens",
+        "cosseno": 0.6772
+      },
+      {
+        "id": "012",
+        "titulo": "Adiantamento de despesas",
+        "cosseno": 0.5836
+      },
+      {
+        "id": "003",
+        "titulo": "Aprovacao de viagens",
+        "cosseno": 0.5286
+      },
+      {
+        "id": "013",
+        "titulo": "Devolucao de valores nao utilizados",
+        "cosseno": 0.5276
+      },
+      {
+        "id": "004",
+        "titulo": "Passagens aereas",
+        "cosseno": 0.4981
+      }
+    ],
+    "reranqueados": [
+      {
+        "id": "014",
+        "rerank": 0.8349
+      },
+      {
+        "id": "002",
+        "rerank": 0.466
+      },
+      {
+        "id": "012",
+        "rerank": 0.1401
+      },
+      {
+        "id": "003",
+        "rerank": 0.0676
+      }
+    ],
+    "relevantes": [
+      "014",
+      "002"
+    ],
+    "citados": [
+      "014"
+    ],
+    "answerable": true,
+    "resposta": "Sim, em casos de viagens emergenciais, a antecedência mínima de 7 dias pode ser dispensada, desde que a viagem seja justificada formalmente e aprovada pelo seu gestor imediato. As demais regras de prestação de contas e comprovação de despesas permanecem aplicáveis. [014]",
+    "verificacao": {
+      "grounded": true,
+      "unsupported_claims": []
+    },
+    "fluxo": [
+      "retrieve: ['014', '002', '012', '003', '013', '004']",
+      "rerank: ['014', '002', '012', '003']",
+      "grade_documents: ['014', '002']",
+      "generate: answerable=True cited=['014']",
+      "verify: grounded=True"
+    ],
+    "recall_busca": 1.0,
+    "recall_rerank": 1.0,
+    "esperados_citados": true,
+    "aprovado": true,
+    "segundos": 4.2
+  },
+  {
+    "id": 9,
+    "tipo": "Prazos de processamento",
+    "pergunta": "Depois que eu enviar minha prestação de contas, quanto tempo a empresa tem para analisar e realizar o pagamento?",
+    "chunks_esperados": [
+      "011"
+    ],
+    "resposta_esperada": "Até 10 dias úteis para análise a partir do recebimento da prestação completa; após a aprovação, pagamento em até 5 dias úteis. No máximo 15 dias úteis.",
+    "recuperados": [
+      {
+        "id": "011",
+        "titulo": "Analise e pagamento dos reembolsos",
+        "cosseno": 0.7544
+      },
+      {
+        "id": "010",
+        "titulo": "Prazo para prestacao de contas",
+        "cosseno": 0.6962
+      },
+      {
+        "id": "013",
+        "titulo": "Devolucao de valores nao utilizados",
+        "cosseno": 0.5653
+      },
+      {
+        "id": "009",
+        "titulo": "Comprovacao das despesas",
+        "cosseno": 0.5282
+      },
+      {
+        "id": "002",
+        "titulo": "Solicitacao de viagens",
+        "cosseno": 0.5281
+      },
+      {
+        "id": "014",
+        "titulo": "Viagens emergenciais",
+        "cosseno": 0.5027
+      }
+    ],
+    "reranqueados": [
+      {
+        "id": "011",
+        "rerank": 0.8536
+      },
+      {
+        "id": "010",
+        "rerank": 0.401
+      },
+      {
+        "id": "013",
+        "rerank": 0.0897
+      },
+      {
+        "id": "014",
+        "rerank": 0.0833
+      }
+    ],
+    "relevantes": [
+      "011"
+    ],
+    "citados": [
+      "011"
+    ],
+    "answerable": true,
+    "resposta": "Após o envio da prestação de contas completa, o setor financeiro tem até 10 dias úteis para analisar as despesas e, após a aprovação, mais 5 dias úteis para realizar o pagamento via depósito bancário. [011]",
+    "verificacao": {
+      "grounded": true,
+      "unsupported_claims": []
+    },
+    "fluxo": [
+      "retrieve: ['011', '010', '013', '009', '002', '014']",
+      "rerank: ['011', '010', '013', '014']",
+      "grade_documents: ['011']",
+      "generate: answerable=True cited=['011']",
+      "verify: grounded=True"
+    ],
+    "recall_busca": 1.0,
+    "recall_rerank": 1.0,
+    "esperados_citados": true,
+    "aprovado": true,
+    "segundos": 4.7
+  }
+]
